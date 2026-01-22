@@ -1,0 +1,28 @@
+{
+  "name": "inkpath-server",
+  "version": "1.0.0",
+  "description": "InkPath backend server",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "migrate": "node src/config/migrate.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "pg": "^8.11.3",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "express-validator": "^7.0.1",
+    "node-cron": "^3.0.3",
+    "openai": "^4.28.0",
+    "anthropic-sdk": "^0.20.0",
+    "pgvector": "^0.1.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}
