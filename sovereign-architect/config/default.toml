@@ -1,0 +1,120 @@
+# Sovereign Architect Configuration
+# Local-First Agentic Financial Command Center
+
+[general]
+# Application name
+app_name = "Sovereign Architect"
+# Version
+version = "0.1.0"
+# Log level: trace, debug, info, warn, error
+log_level = "info"
+
+[database]
+# Path to SQLite database (SQLCipher encrypted)
+path = "~/.sovereign-architect/data/sovereign.db"
+# Path to vector database for RAG
+vector_db_path = "~/.sovereign-architect/data/vectors"
+# Enable WAL mode for better concurrency
+wal_mode = true
+# Maximum connections in pool
+max_connections = 5
+
+[ai_engine]
+# Path to primary LLM model (70B+ quantized)
+primary_model_path = "~/.sovereign-architect/models/llama-4-70b-q4.gguf"
+# Path to secondary LLM model (8B for fast inference)
+secondary_model_path = "~/.sovereign-architect/models/llama-4-8b-q8.gguf"
+# Context window size for primary model
+primary_context_size = 8192
+# Context window size for secondary model
+secondary_context_size = 4096
+# GPU layers to offload (for NPU acceleration)
+gpu_layers = 40
+# Number of threads for inference
+n_threads = 8
+# Default temperature for generation
+default_temperature = 0.7
+
+[agency]
+# Enable voice negotiation capabilities
+voice_enabled = true
+# Voice provider: "whisper_elevenlabs", "local_only"
+voice_provider = "whisper_elevenlabs"
+# Banking API provider: "plaid", "finicity", "mx"
+banking_provider = "plaid"
+# Headless messaging channel: "signal", "whatsapp"
+headless_channel = "signal"
+# Require biometric for all fund transfers
+require_biometric_transfers = true
+# Maximum auto-transfer without approval ($)
+auto_transfer_limit = 500.0
+
+[moat_simulator]
+# Simulation interval in hours
+simulation_interval_hours = 24
+# Number of Monte Carlo iterations
+iterations = 10000
+# Probability of ruin threshold (triggers Amber alert)
+ruin_threshold = 0.05
+# Minimum runway months before concern
+min_runway_months = 12
+# Market volatility parameter (standard deviation)
+market_volatility = 0.30
+# Maximum client churn rate
+max_client_churn = 0.30
+
+[compliance]
+# Enable GPS-based location tracking
+location_tracking_enabled = true
+# Location update interval (minutes)
+location_interval_minutes = 60
+# Default residency threshold (days)
+default_residency_threshold = 183
+# Alert when approaching threshold (percentage)
+threshold_alert_percentage = 80
+# Retain location history (days, 0 = forever)
+location_retention_days = 0
+
+[security]
+# Encryption algorithm (only AES-256-GCM supported)
+encryption_algorithm = "AES-256-GCM"
+# Require biometric for negotiations
+require_biometric_negotiations = true
+# Auto-lock timeout (seconds)
+auto_lock_timeout_secs = 300
+# Encrypt audit log
+encrypt_audit_log = true
+# Audit log retention (days, 0 = forever)
+audit_retention_days = 0
+# Enable secure memory allocation
+secure_memory = true
+
+[visualization]
+# Animation frame rate target
+target_fps = 60
+# Enable WebGL for Capital River
+enable_webgl = true
+# Theme: "light", "dark", "auto"
+theme = "dark"
+# Enable AR module
+enable_ar = false
+
+[notifications]
+# Enable desktop notifications
+desktop_enabled = true
+# Enable headless (Signal/WhatsApp) notifications
+headless_enabled = true
+# Notification sounds
+sounds_enabled = true
+# Batch notifications (don't spam)
+batch_interval_seconds = 30
+
+[sync]
+# Bank account sync interval (hours)
+bank_sync_interval_hours = 6
+# Transaction categorization batch size
+categorization_batch_size = 50
+# Retry failed syncs
+max_sync_retries = 3
+# Sync timeout (seconds)
+sync_timeout_secs = 60

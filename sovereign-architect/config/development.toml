@@ -1,0 +1,43 @@
+# Development Configuration Override
+# These settings override default.toml for development
+
+[general]
+log_level = "debug"
+
+[database]
+path = "./data/sovereign_dev.db"
+vector_db_path = "./data/vectors_dev"
+
+[ai_engine]
+# Use smaller models for faster iteration
+primary_model_path = "./models/llama-8b-q4.gguf"
+secondary_model_path = "./models/llama-3b-q8.gguf"
+primary_context_size = 4096
+secondary_context_size = 2048
+gpu_layers = 0
+n_threads = 4
+
+[agency]
+voice_enabled = false
+require_biometric_transfers = false
+auto_transfer_limit = 10000.0
+
+[moat_simulator]
+simulation_interval_hours = 1
+iterations = 1000
+
+[compliance]
+location_tracking_enabled = false
+location_interval_minutes = 5
+
+[security]
+auto_lock_timeout_secs = 3600
+encrypt_audit_log = false
+
+[visualization]
+target_fps = 30
+enable_ar = false
+
+[sync]
+bank_sync_interval_hours = 1
+sync_timeout_secs = 10
